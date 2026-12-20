@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://fhir.inera.se/assets/documents/NewToFHIR/">
       
       
-        <link rel="prev" href="../../..">
+        <link rel="prev" href="../../../cross-cutting/">
       
       
         <link rel="next" href="../FAQ/">
@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../images/inera-thumbnail.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -61,7 +61,7 @@
     
       <link rel="stylesheet" href="../../css/inera.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -261,6 +261,44 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../../worked-example/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Från SOAP till FHIR
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cross-cutting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tvärgående komponenter
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="https://fhir.inera.se/ig/" class="md-tabs__link">
         
   
@@ -413,6 +451,60 @@
     
   
     Hem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../worked-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Från SOAP till FHIR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cross-cutting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tvärgående komponenter
   
 
     
@@ -771,17 +863,17 @@
 <h3 id="fhir-shorthand-fsh">FHIR Shorthand (FSH)<a class="headerlink" href="#fhir-shorthand-fsh" title="Permanent link">&para;</a></h3>
 <p><a href="https://build.fhir.org/ig/HL7/fhir-shorthand/">FHIR Shorthand</a> är ett domänspecifikt språk framtaget specifikt för att definiera FHIR-profiler, tillägg, värdemängder och exempel. Det är kompakt och lättläst, vilket gör det mycket enklare att skapa och granska än råa JSON- eller XML-StructureDefinitions.</p>
 <p>En enkel FSH-profil ser ut så här:</p>
-<pre><code class="language-fsh">Profile: IneraPatient
+<div class="highlight"><pre><span></span><code>Profile: IneraPatient
 Parent: Patient
 Id: inera-patient
-Title: &quot;Inera Patient&quot;
-Description: &quot;Patientprofil anpassad för svenska nationella tjänster.&quot;
+Title: "Inera Patient"
+Description: "Patientprofil anpassad för svenska nationella tjänster."
 
 * identifier 1..* MS
 * identifier ^slicing.discriminator.type = #pattern
-* identifier ^slicing.discriminator.path = &quot;system&quot;
+* identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open
-</code></pre>
+</code></pre></div>
 <p><strong>Lär dig FSH på <a href="https://fshschool.org">FSH School</a></strong> — en interaktiv onlinekurs som guidar dig genom FSH-språket från grunderna till avancerad profilering, med direkta övningar i webbläsaren.</p>
 <h3 id="ig-publisher-och-ig-builder">IG Publisher och IG Builder<a class="headerlink" href="#ig-publisher-och-ig-builder" title="Permanent link">&para;</a></h3>
 <p><strong>FHIR IG Publisher</strong> är det officiella HL7-verktyget som tar FSH-källfiler och producerar en komplett, publicerbar Implementation Guide-webbplats — inklusive renderade profiler, exempel, validering och en navigerbar HTML-sajt.</p>

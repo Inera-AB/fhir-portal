@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://fhir.inera.se/en/assets/documents/NewToFHIR/">
       
       
-        <link rel="prev" href="../../../">
+        <link rel="prev" href="../../../cross-cutting/">
       
       
         <link rel="next" href="../FAQ/">
@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/inera-thumbnail.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -61,7 +61,7 @@
     
       <link rel="stylesheet" href="../../../../assets/css/inera.css">
     
-    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -261,6 +261,44 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../../worked-example/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  From SOAP to FHIR
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../cross-cutting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Cross-cutting components
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="https://fhir.inera.se/ig/" class="md-tabs__link">
         
   
@@ -413,6 +451,60 @@
     
   
     Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../worked-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From SOAP to FHIR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cross-cutting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-cutting components
   
 
     
@@ -771,17 +863,17 @@
 <h3 id="fhir-shorthand-fsh">FHIR Shorthand (FSH)<a class="headerlink" href="#fhir-shorthand-fsh" title="Permanent link">&para;</a></h3>
 <p><a href="https://build.fhir.org/ig/HL7/fhir-shorthand/">FHIR Shorthand</a> is a domain-specific language designed specifically for defining FHIR profiles, extensions, value sets and examples. It is compact and human-readable, making it much easier to author and review than raw JSON or XML StructureDefinitions.</p>
 <p>A simple FSH profile looks like this:</p>
-<pre><code class="language-fsh">Profile: IneraPatient
+<div class="highlight"><pre><span></span><code>Profile: IneraPatient
 Parent: Patient
 Id: inera-patient
-Title: &quot;Inera Patient&quot;
-Description: &quot;Patient profile adapted for Swedish national services.&quot;
+Title: "Inera Patient"
+Description: "Patient profile adapted for Swedish national services."
 
 * identifier 1..* MS
 * identifier ^slicing.discriminator.type = #pattern
-* identifier ^slicing.discriminator.path = &quot;system&quot;
+* identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open
-</code></pre>
+</code></pre></div>
 <p><strong>Learn FSH at <a href="https://fshschool.org">FSH School</a></strong> — an interactive online course that walks you through the FSH language from basics to advanced profiling, with live exercises directly in the browser.</p>
 <h3 id="ig-publisher-and-ig-builder">IG Publisher and IG Builder<a class="headerlink" href="#ig-publisher-and-ig-builder" title="Permanent link">&para;</a></h3>
 <p>The <strong>FHIR IG Publisher</strong> is the official HL7 tool that takes FSH source files and produces a complete, publishable Implementation Guide website — including rendered profiles, examples, validation, and a navigable HTML site.</p>

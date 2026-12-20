@@ -16,7 +16,7 @@
       
       
       
-        <link rel="next" href="assets/documents/NewToFHIR/">
+        <link rel="next" href="worked-example/">
       
       
         
@@ -27,7 +27,7 @@
       
       
       <link rel="icon" href="assets/images/inera-thumbnail.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="assets/css/inera.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -249,6 +249,44 @@
     
   
   Hem
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="worked-example/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Från SOAP till FHIR
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="cross-cutting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tvärgående komponenter
 
       </a>
     </li>
@@ -475,6 +513,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#hur-igerna-ar-uppdelade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hur IG:erna är uppdelade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#publicerade-implementation-guides" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -540,6 +589,17 @@
     <span class="md-ellipsis">
       
         2.2 Generell styrning för Inera FHIR-specifikationer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-tvargaende-komponenter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Tvärgående komponenter
       
     </span>
   </a>
@@ -638,6 +698,60 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="worked-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Från SOAP till FHIR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="cross-cutting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tvärgående komponenter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -804,6 +918,7 @@
 <li><a href="#2-implementera-en-inera-fhir-specifikation">2 Implementera en Inera FHIR-specifikation</a><ul>
 <li><a href="#21-specifikationsdokumentation">2.1 Specifikationsdokumentation</a></li>
 <li><a href="#22-generell-styrning-for-inera-fhir-specifikationer">2.2 Generell styrning för Inera FHIR-specifikationer</a></li>
+<li><a href="#23-tvargaende-komponenter">2.3 Tvärgående komponenter</a></li>
 </ul>
 </li>
 <li><a href="#3-test-och-verifiering">3 Test och verifiering</a></li>
@@ -826,9 +941,44 @@
 <h2 id="1-ineras-fhir-specifikationer">1 Ineras FHIR-specifikationer<a class="headerlink" href="#1-ineras-fhir-specifikationer" title="Permanent link">&para;</a></h2>
 <p>Ineras FHIR-specifikationer täcker ett brett spektrum av nationella e-hälsotjänster. Varje specifikation beskrivs i en Implementation Guide (IG) som innehåller profiler, tillägg, terminologi och regler för hur information ska struktureras och utbytas.</p>
 <p>Alla Inera FHIR Implementation Guides publiceras på <strong><a href="https://fhir.inera.se">fhir.inera.se</a></strong>. Varje IG följer ett förutsägbart URL-mönster baserat på sitt namn:</p>
-<pre><code>https://fhir.inera.se/ig/&lt;namn&gt;/
-</code></pre>
-<p>Till exempel: <a href="https://fhir.inera.se/ig/core/"><code>fhir.inera.se/ig/core/</code></a>, <a href="https://fhir.inera.se/ig/fastakontakter/"><code>fhir.inera.se/ig/fastakontakter/</code></a>.</p>
+<div class="highlight"><pre><span></span><code>https://fhir.inera.se/ig/&lt;namn&gt;/
+</code></pre></div>
+<p>Till exempel: <a href="https://fhir.inera.se/ig/inera-core/"><code>fhir.inera.se/ig/inera-core/</code></a>, <a href="https://fhir.inera.se/ig/1177-on-fhir/"><code>fhir.inera.se/ig/1177-on-fhir/</code></a>.</p>
+<h3 id="hur-igerna-ar-uppdelade">Hur IG:erna är uppdelade<a class="headerlink" href="#hur-igerna-ar-uppdelade" title="Permanent link">&para;</a></h3>
+<p>Ineras FHIR-innehåll är uppdelat i tre skikt. Varje skikt har egna IG:er, och en IG beskriver bara det som hör till dess skikt.</p>
+<table>
+<thead>
+<tr>
+<th>Skikt</th>
+<th>Beskriver</th>
+<th>IG:er</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tjänst</strong></td>
+<td>Det en implementatör av en tjänst behöver: vilka profiler tjänsten stöder, mappning mot tjänstekontrakten den ersätter och tjänstens tillämpning av regelverket</td>
+<td><a href="https://fhir.inera.se/ig/1177-on-fhir/">1177-on-FHIR</a>, <a href="https://fhir.inera.se/ig/formular-r5/">Formulärtjänsten</a></td>
+</tr>
+<tr>
+<td><strong>Klinisk domän</strong></td>
+<td>Klinisk information som FHIR-profiler, med mappning mot informationsmodellen</td>
+<td><a href="https://fhir.inera.se/ig/jol-on-fhir/">JoL-on-FHIR</a> (först ut CareTeam, på sikt Condition, Observation m.fl.)</td>
+</tr>
+<tr>
+<td><strong>Gemensamt</strong></td>
+<td>Grunddata och regelverksskiktet, gemensamt för alla tjänster</td>
+<td><a href="https://fhir.inera.se/ig/inera-core/">Inera Core</a> (Patient, Practitioner, PractitionerRole, Organization, HealthcareService) och <a href="https://fhir.inera.se/ig/inera-pdl-svod/">Inera PDL och SVOD</a> (Provenance, meta och logg)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>En <strong>tjänste-IG</strong> plockar de kliniska profiler som ska stödjas och påför hela eller delar av regelverksskiktet.</li>
+<li>En <strong>klinisk domän-IG</strong> refererar till grunddataprofilerna i Inera Core.</li>
+<li><strong>Inera Core</strong> är FHIR R5 och bygger på <a href="https://build.fhir.org/ig/HL7Sweden/basprofiler-r4/">HL7 Sveriges basprofiler</a>. Övriga IG:er ärver från Inera Core i stället för direkt från basprofilerna.</li>
+</ul>
+<p>Ny på strukturen? <a href="worked-example/">Från SOAP till FHIR, steg för steg</a> följer en fast vårdkontakt genom alla skikt.</p>
+<p>Vissa regler ligger helt utanför FHIR-IG:erna, till exempel federation och spärrkontroll. De beskrivs en gång på den här webbplatsen, se <a href="cross-cutting/">Tvärgående komponenter</a>.</p>
 <h3 id="publicerade-implementation-guides">Publicerade Implementation Guides<a class="headerlink" href="#publicerade-implementation-guides" title="Permanent link">&para;</a></h3>
 <p>En komplett och uppdaterad lista över alla publicerade Inera FHIR Implementation Guides finns på <strong><a href="https://fhir.inera.se/ig/index.html">fhir.inera.se/ig/</a></strong>. Publicerade IG:ar inkluderar för närvarande:</p>
 <ul>
@@ -836,15 +986,18 @@
 </ul>
 <p>Kommande IG:ar är:</p>
 <ul>
-<li><strong><a href="https://fhir.inera.se/ig/fastakontakter/">Fasta kontakter</a></strong> — Profiler för att representera en patients utsedda vårdkontakt (<em>fast vårdkontakt</em>) och vårdteam. Används som den första FHIR-profilen i 1177-journaltjänsten.</li>
-<li><strong><a href="https://fhir.inera.se/ig/forms/">Inera FHIR Forms</a></strong> (<em>Formulärtjänsten</em>) — Profiler för <code>Questionnaire</code> och <code>QuestionnaireResponse</code> som stöder Ineras nationella formulärtjänst. Möjliggör strukturerad insamling och utbyte av formulärbaserad hälsoinformation.</li>
+<li><strong><a href="https://fhir.inera.se/ig/1177-on-fhir/">1177-on-FHIR</a></strong> (<em>tjänst</em>) — För system som lämnar information till 1177. Anger vilka profiler 1177 stöder, mappning mot tjänstekontrakten de ersätter (först ut GetCareManagers för fasta kontakter) och hur 1177 tillämpar regelverket. Ett exempel på en FHIR-konsument.</li>
+<li><strong><a href="https://fhir.inera.se/ig/formular-r5/">Formulärtjänsten</a></strong> (<em>tjänst</em>) — Profiler för <code>Questionnaire</code>, <code>ServiceRequest</code> och <code>QuestionnaireResponse</code> för att ansluta vårdsystem till Ineras nationella formulärtjänst. Ett exempel på ett Inera-API.</li>
+<li><strong><a href="https://fhir.inera.se/ig/jol-on-fhir/">JoL-on-FHIR</a></strong> (<em>klinisk domän</em>) — Kliniska profiler med mappning mot informationsmodellen. Först ut är fasta kontakter och team (<code>CareTeam</code>), som tidigare låg i IG:n Fasta kontakter.</li>
+<li><strong><a href="https://fhir.inera.se/ig/inera-core/">Inera Core</a></strong> (<em>gemensamt</em>) — Grunddataprofiler i FHIR R5 för Patient, Practitioner, PractitionerRole, Organization och HealthcareService, med svenska identifierare (personnummer, HSA-id m.m.) från basprofilerna.</li>
+<li><strong><a href="https://fhir.inera.se/ig/inera-pdl-svod/">Inera PDL och SVOD</a></strong> (<em>gemensamt</em>) — Regelverksskiktet: Provenance som följesedel för ägarskap (vårdenhet och vårdgivare), meta för källsystem och visning för invånaren, och AuditEvent för logg.</li>
+<li><strong><a href="https://fhir.inera.se/ig/engagementindex/">EI-on-FHIR</a></strong> (<em>stödtjänst</em>) — FHIR-pekar-API ovanpå engagemangsindex.</li>
 </ul>
 <p>För att hitta en profil, ett tillägg, en värdemängd eller en annan artefakt i alla IG:ar och versioner, använd <strong><a href="artifacts/">artefaktsöket</a></strong>.</p>
 <h3 id="terminologitjansten">Terminologitjänsten<a class="headerlink" href="#terminologitjansten" title="Permanent link">&para;</a></h3>
 <p><strong><a href="https://test.api.terminologitjansten.inera.se">Inera Terminologitjänst</a></strong> är Ineras nationella terminologiserver som tillhandahåller kodsystem, värdemängder och begreppsslagningar för svensk hälso- och sjukvård. Den exponerar ett FHIR Terminology API.</p>
 <h3 id="verktyg-och-stod">Verktyg och stöd<a class="headerlink" href="#verktyg-och-stod" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Inera Core</strong> <em>(kommer snart)</em> — Grundläggande profiler som återanvänds i Ineras FHIR-specifikationer, t.ex. Patient-, Organisations- och Utövarprofiler anpassade till svenska krav (personnummer, HSA-id, etc.).</li>
 <li><strong><a href="https://github.com/Inera-AB/IneraFHIRTemplate">IneraFHIRTemplate</a></strong> — Ett GitHub-mallarkiv för att skapa nya Inera FHIR Implementation Guides, med förkonfigurerad verktygskedja, CI/CD och Ineras varumärkesstil.</li>
 </ul>
 <p><br><br></p>
@@ -864,6 +1017,10 @@
 <h3 id="22-generell-styrning-for-inera-fhir-specifikationer">2.2 Generell styrning för Inera FHIR-specifikationer<a class="headerlink" href="#22-generell-styrning-for-inera-fhir-specifikationer" title="Permanent link">&para;</a></h3>
 <p>Styrningen beskriver hur Inera hanterar livscykeln för sina FHIR-specifikationer — från kravinhämtning och publicering till ändringshantering och avveckling. Det är viktigt att förstå styrningsprocessen innan en implementering påbörjas.</p>
 <p><a href="assets/documents/Governance/">Klicka här för mer information om styrning av Ineras FHIR-specifikationer.</a></p>
+<p><br></p>
+<h3 id="23-tvargaende-komponenter">2.3 Tvärgående komponenter<a class="headerlink" href="#23-tvargaende-komponenter" title="Permanent link">&para;</a></h3>
+<p>Vissa frågor är desamma för alla tjänster: autentisering och federativ tillit, index, gemensamma API-mönster, loggning, SLA:er, spärr- och samtyckeskontroll och övergången från SOAP till FHIR. Varje komponent beskrivs en gång, med egen IG eller sida. En tjänste-IG anger sina val och avvikelser och länkar dit.</p>
+<p><a href="cross-cutting/">Klicka här för de tvärgående komponenterna.</a></p>
 <p><br></p>
 <h2 id="3-test-och-verifiering">3 Test och verifiering<a class="headerlink" href="#3-test-och-verifiering" title="Permanent link">&para;</a></h2>
 <p>Innan en implementering sätts i produktion och börjar utbyta patientinformation måste den verifieras mot Ineras testmiljöer. Inera tillhandahåller:</p>

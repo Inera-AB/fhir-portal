@@ -1,0 +1,1248 @@
+
+<!doctype html>
+<html lang="sv" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Landing page for Inera's FHIR specifications and implementation guides">
+      
+      
+        <meta name="author" content="Inera AB">
+      
+      
+        <link rel="canonical" href="https://fhir.inera.se/worked-example/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../cross-cutting/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="sv">
+        
+          <link rel="alternate" href="../en/worked-example/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../assets/images/inera-thumbnail.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Från SOAP till FHIR - Inera's FHIR Specifications</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/css/inera.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off" aria-hidden="true">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off" aria-hidden="true">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fran-soap-till-fhir-steg-for-steg" class="md-skip">
+          Gå till innehållet
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Sidhuvud">
+    <a href=".." title="Inera&#39;s FHIR Specifications" class="md-header__button md-logo" aria-label="Inera's FHIR Specifications" data-md-component="logo">
+      
+  <img src="../assets/images/inera-logo.svg" alt="" draggable="false">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inera's FHIR Specifications
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Från SOAP till FHIR
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Välj språk">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="sv" class="md-select__link">
+              🇸🇪 Svenska
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/worked-example/" hreflang="en" class="md-select__link">
+              🇬🇧 English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Sök" placeholder="Sök" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Sök">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Rensa" aria-label="Rensa" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialiserar sök
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Inera-AB/Inera-FHIR-landingpage" title="Gå till datakatalog" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Inera-AB/Inera-FHIR-landingpage
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Flikar" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Hem
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Från SOAP till FHIR
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cross-cutting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tvärgående komponenter
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://fhir.inera.se/ig/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Specifikationer (IG)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../artifacts/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Artefaktsök
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../assets/documents/NewToFHIR/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ny på FHIR?
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../assets/documents/FAQ/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vanliga frågor
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../assets/documents/Governance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Styrning
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Inera&#39;s FHIR Specifications" class="md-nav__button md-logo" aria-label="Inera's FHIR Specifications" data-md-component="logo">
+      
+  <img src="../assets/images/inera-logo.svg" alt="" draggable="false">
+
+    </a>
+    Inera's FHIR Specifications
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Inera-AB/Inera-FHIR-landingpage" title="Gå till datakatalog" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Inera-AB/Inera-FHIR-landingpage
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc" aria-hidden="true">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Från SOAP till FHIR
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Från SOAP till FHIR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Innehållsförteckning">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Innehållsförteckning
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-varfor-tre-skikt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Varför tre skikt?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-det-kliniska-innehallet-en-careteam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Det kliniska innehållet: en CareTeam
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-grunddata-vem-och-var" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Grunddata: vem och var
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-regelverksskiktet-foljesedeln" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Regelverksskiktet: följesedeln
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-fragan-en-sokning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Frågan: en sökning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-vem-gor-vad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Vem gör vad?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-var-beskrivs-vad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Var beskrivs vad?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-checklistor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Checklistor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ordlista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordlista
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-cutting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tvärgående komponenter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://fhir.inera.se/ig/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifikationer (IG)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artifacts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artefaktsök
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/documents/NewToFHIR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ny på FHIR?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/documents/FAQ/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vanliga frågor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assets/documents/Governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Styrning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="fran-soap-till-fhir-steg-for-steg">Från SOAP till FHIR, steg för steg<a class="headerlink" href="#fran-soap-till-fhir-steg-for-steg" title="Permanent link">&para;</a></h1>
+<p>Den här sidan förklarar hur Ineras FHIR-specifikationer hänger ihop genom att följa en enda uppgift hela vägen: en patients <strong>fasta vårdkontakt</strong>, som visas för invånaren i 1177.</p>
+<p>I dag utbyts uppgiften med RIV-TA-kontraktet <code>GetCareManagers</code>. Nedan ser du var varje del av meddelandet hamnar i FHIR, vilken IG som beskriver den och vem som ansvarar för vad.</p>
+<div class="admonition tip">
+<p class="admonition-title">Läsanvisning</p>
+<p>Läs sidan uppifrån och ned första gången. Varje avsnitt besvarar en fråga och slutar med <strong>Att ta med sig</strong>, det viktigaste att komma ihåg.</p>
+</div>
+<hr />
+<h2 id="1-varfor-tre-skikt">1. Varför tre skikt?<a class="headerlink" href="#1-varfor-tre-skikt" title="Permanent link">&para;</a></h2>
+<p>I RIV-TA beskriver ett tjänstekontrakt allt på en gång: det kliniska innehållet, personer och organisationer, reglerna för åtkomst och själva API:et. När samma information behövs i en annan tjänst kopieras kontraktet och ändras.</p>
+<p>I FHIR delar Inera upp beskrivningen i skikt, så att varje del beskrivs <strong>en gång</strong> och återanvänds.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph S["Tjänsteskikt"]
+        S1["1177-on-FHIR"]
+        S2["Formulärtjänsten"]
+    end
+    subgraph D["Klinisk domän"]
+        D1["JoL-on-FHIR&lt;br/&gt;CareTeam, på sikt Condition, Observation …"]
+    end
+    subgraph C["Gemensamt"]
+        C1["Inera Core&lt;br/&gt;Patient, Practitioner, PractitionerRole,&lt;br/&gt;Organization, HealthcareService"]
+        C2["Inera PDL och SVOD&lt;br/&gt;Provenance, meta, logg"]
+    end
+    S1 -- "plockar de profiler som ska stödjas" --&gt; D1
+    S1 -- "påför hela eller delar av" --&gt; C2
+    S2 -- "refererar till" --&gt; C1
+    D1 -- "refererar till" --&gt; C1
+    C2 -- "refererar till" --&gt; C1</code></pre>
+<table>
+<thead>
+<tr>
+<th>Skikt</th>
+<th>Besvarar frågan</th>
+<th>Exempel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tjänst</strong></td>
+<td>Vad behöver jag bygga för att ansluta till <em>den här</em> tjänsten?</td>
+<td>1177-on-FHIR</td>
+</tr>
+<tr>
+<td><strong>Klinisk domän</strong></td>
+<td>Hur ser den kliniska informationen ut, och hur motsvarar den informationsmodellen?</td>
+<td>JoL-on-FHIR</td>
+</tr>
+<tr>
+<td><strong>Gemensamt: grunddata</strong></td>
+<td>Hur beskriver vi patienter, personal och organisationer?</td>
+<td>Inera Core</td>
+</tr>
+<tr>
+<td><strong>Gemensamt: regelverksskikt</strong></td>
+<td>Hur förmedlar vi det som PDL och SVOD kräver?</td>
+<td>Inera PDL och SVOD</td>
+</tr>
+</tbody>
+</table>
+<p>Vissa saker finns inte i någon IG alls: federation, spärrkontroll och de andra <a href="../cross-cutting/">tvärgående komponenterna</a>. De beskrivs en gång på den här webbplatsen.</p>
+<p><strong>Att ta med sig:</strong> En tjänste-IG är tunn. Den plockar, påför och pekar. Det tunga arbetet görs en gång, i de gemensamma skikten.</p>
+<hr />
+<h2 id="2-det-kliniska-innehallet-en-careteam">2. Det kliniska innehållet: en CareTeam<a class="headerlink" href="#2-det-kliniska-innehallet-en-careteam" title="Permanent link">&para;</a></h2>
+<p>En fast vårdkontakt är en <em>relation</em> mellan en patient och en namngiven personal. FHIR har ingen resurs som heter "fast kontakt", men <code>CareTeam</code> har precis det som behövs: ett <code>subject</code> (patienten) och en <code>participant</code> med en <code>role</code>.</p>
+<p>JoL-on-FHIR profilerar <code>CareTeam</code> som <strong>Fast kontakt</strong> (<code>RIVCareManager</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Betydelse</th>
+<th>Exempel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td>Uppgiftens id</td>
+<td><code>a1b2c3</code></td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>Patienten</td>
+<td>personnummer 19121212-1212</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Att det är en fast kontakt och inte ett team</td>
+<td><code>fast-kontakt</code></td>
+</tr>
+<tr>
+<td><code>participant.role</code></td>
+<td>Vilken typ av fast kontakt</td>
+<td>fast vårdkontakt</td>
+</tr>
+<tr>
+<td><code>participant.member</code></td>
+<td>Personalen, i sin roll vid en enhet</td>
+<td>→ <code>PractitionerRole</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition question">
+<p class="admonition-title">Varför inte PractitionerRole direkt?</p>
+<p><code>PractitionerRole</code> beskriver en persons roll i en <em>organisation</em>, men kan inte peka på en patient. <code>CareTeam</code> klarar båda. En <code>CareTeam</code> beskriver en fast kontakt, så en patient med tre fasta kontakter har tre.</p>
+</div>
+<p><strong>Att ta med sig:</strong> JoL-on-FHIR beskriver <em>informationen</em>, inte hur en viss tjänst utbyter den. Alla tjänster som behöver fasta kontakter återanvänder samma profil.</p>
+<hr />
+<h2 id="3-grunddata-vem-och-var">3. Grunddata: vem och var<a class="headerlink" href="#3-grunddata-vem-och-var" title="Permanent link">&para;</a></h2>
+<p><code>CareTeam</code> pekar på personalen via en <code>PractitionerRole</code>, som i sin tur pekar på personen och enheten. De beskrivs en gång, i Inera Core.</p>
+<pre class="mermaid"><code>flowchart LR
+    CT["CareTeam&lt;br/&gt;&lt;i&gt;Fast kontakt&lt;/i&gt;"] -- subject --&gt; P["Patient&lt;br/&gt;&lt;i&gt;personnummer&lt;/i&gt;"]
+    CT -- participant.member --&gt; PR["PractitionerRole&lt;br/&gt;&lt;i&gt;befattning: Sjuksköterska&lt;/i&gt;"]
+    PR -- practitioner --&gt; PRA["Practitioner&lt;br/&gt;&lt;i&gt;Eva Svensson, HSA-id&lt;/i&gt;"]
+    PR -- organization --&gt; O["Organization&lt;br/&gt;&lt;i&gt;Vårdcentralen Solrosen, HSA-id&lt;/i&gt;"]
+    O -- partOf --&gt; O2["Organization&lt;br/&gt;&lt;i&gt;vårdgivare&lt;/i&gt;"]</code></pre>
+<p>I RIV-TA upprepades personalens namn, befattning och enhet i varje <code>careManager</code>. I FHIR är de egna resurser som det refereras till.</p>
+<p><strong>Att ta med sig:</strong> JoL och 1177 definierar aldrig egna Patient eller Organization. De använder Inera Core, så att en patient ser likadan ut i alla tjänster.</p>
+<hr />
+<h2 id="4-regelverksskiktet-foljesedeln">4. Regelverksskiktet: följesedeln<a class="headerlink" href="#4-regelverksskiktet-foljesedeln" title="Permanent link">&para;</a></h2>
+<p>Varje svar i RIV-TA har en <code>accessControlHeader</code>: vem som äger uppgiften och när den dokumenterades. Mottagaren behöver det för spärrkontroll och åtkomst.</p>
+<p>I FHIR följer samma uppgifter med i en <strong>Provenance</strong> som pekar på uppgiften. Tänk på den som en följesedel som sitter på paketet.</p>
+<pre class="mermaid"><code>flowchart LR
+    PV["Provenance&lt;br/&gt;&lt;i&gt;följesedel&lt;/i&gt;"] -- target --&gt; CT["CareTeam"]
+    PV -- "agent (custodian).who" --&gt; U["Vårdenhet&lt;br/&gt;&lt;i&gt;HSA-id&lt;/i&gt;"]
+    PV -- "agent (custodian).onBehalfOf" --&gt; G["Vårdgivare&lt;br/&gt;&lt;i&gt;HSA-id&lt;/i&gt;"]</code></pre>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">RIV-TA</label><label for="__tabbed_1_2">FHIR</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;accessControlHeader&gt;</span>
+<span class="w">  </span><span class="nt">&lt;accountableHealthcareProviderId&gt;</span>SE2321000016-0001<span class="nt">&lt;/accountableHealthcareProviderId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;accountableCareUnitId&gt;</span>SE2321000016-VC123<span class="nt">&lt;/accountableCareUnitId&gt;</span>
+<span class="w">  </span><span class="nt">&lt;blockComparisonTime&gt;</span>20260115100000<span class="nt">&lt;/blockComparisonTime&gt;</span>
+<span class="w">  </span><span class="nt">&lt;approvedForPatient&gt;</span>true<span class="nt">&lt;/approvedForPatient&gt;</span>
+<span class="nt">&lt;/accessControlHeader&gt;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Provenance"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CareTeam/a1b2c3"</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">  </span><span class="nt">"recorded"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-15T10:00:00+01:00"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">      </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://terminology.hl7.org/CodeSystem/provenance-participant-type"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"custodian"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"who"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:oid:1.2.752.29.4.19"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SE2321000016-VC123"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"onBehalfOf"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"urn:oid:1.2.752.29.4.19"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SE2321000016-0001"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}]</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>RIV-TA</th>
+<th>FHIR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>accountableCareUnitId</code> (vårdenhet där uppgiften dokumenterats)</td>
+<td><code>Provenance.agent.who</code></td>
+</tr>
+<tr>
+<td><code>accountableHealthcareProviderId</code> (uppgiftsägande vårdgivare)</td>
+<td><code>Provenance.agent.onBehalfOf</code></td>
+</tr>
+<tr>
+<td><code>blockComparisonTime</code></td>
+<td><code>Provenance.recorded</code></td>
+</tr>
+<tr>
+<td><code>approvedForPatient</code> = false</td>
+<td><code>meta.security</code> = <code>NOPAT</code> på uppgiften</td>
+</tr>
+<tr>
+<td><code>sourceSystemId</code></td>
+<td><code>meta.source</code> = källsystemets <code>Endpoint</code> i tjänstekatalogen</td>
+</tr>
+</tbody>
+</table>
+<p>De två sista ligger inte i Provenance. De ligger i uppgiftens egen <code>meta</code>, eftersom de beskriver uppgiften själv:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[tjänstekatalogen]/Endpoint/[id]"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"security"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://terminology.hl7.org/CodeSystem/v3-ActCode"</span><span class="p">,</span><span class="w"> </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NOPAT"</span><span class="w"> </span><span class="p">}]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Att ta med sig:</strong> Den kliniska profilen hålls ren. Allt som lagen kräver förmedlas av regelverksskiktet, som beskrivs en gång i Inera PDL och SVOD.</p>
+<hr />
+<h2 id="5-fragan-en-sokning">5. Frågan: en sökning<a class="headerlink" href="#5-fragan-en-sokning" title="Permanent link">&para;</a></h2>
+<p>Konsumenten frågar varje producent efter patientens fasta kontakter, och deras följesedlar, i en enda sökning:</p>
+<div class="highlight"><pre><span></span><code>GET [base]/CareTeam?subject:identifier=http://electronichealth.se/identifier/personnummer|191212121212
+    &amp;category=fast-kontakt
+    &amp;_revinclude=Provenance:target
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Del</th>
+<th>Vad den gör</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subject:identifier=…</code></td>
+<td>Hittar patienten på personnummer, så producenten behöver ingen Patient-resurs</td>
+</tr>
+<tr>
+<td><code>category=fast-kontakt</code></td>
+<td>Ger fasta kontakter, inte team</td>
+</tr>
+<tr>
+<td><code>_revinclude=Provenance:target</code></td>
+<td>Tar med följesedeln för varje uppgift</td>
+</tr>
+</tbody>
+</table>
+<p>Svaret är en <code>Bundle</code> med en <code>CareTeam</code> per fast kontakt, var och en följd av sin <code>Provenance</code>.</p>
+<p><strong>Att ta med sig:</strong> En fråga ger konsumenten både informationen och det som behövs för att hantera den lagligt.</p>
+<hr />
+<h2 id="6-vem-gor-vad">6. Vem gör vad?<a class="headerlink" href="#6-vem-gor-vad" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Inv as Invånare (1177)
+    participant K as 1177 (konsument)
+    participant I as Infrastruktur&lt;br/&gt;(index, federation)
+    participant P as Vårdsystem (producent)
+    Inv-&gt;&gt;K: Visa mina fasta kontakter
+    K-&gt;&gt;I: Vilka producenter har information?
+    I--&gt;&gt;K: Producent A, Producent B
+    K-&gt;&gt;P: GET CareTeam?…&amp;_revinclude=Provenance:target&lt;br/&gt;(åtkomsttoken med syfte)
+    Note over P: Spärrkontroll&lt;br/&gt;Syfte från token&lt;br/&gt;Loggning
+    P--&gt;&gt;K: Bundle: CareTeam + Provenance
+    Note over K: Döljer uppgifter märkta NOPAT
+    K--&gt;&gt;Inv: Fasta kontakter</code></pre>
+<table>
+<thead>
+<tr>
+<th>Vem</th>
+<th>Ansvarar för</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Producent</strong> (den som lämnar ut)</td>
+<td>Spärrkontroll, syftet med åtkomsten (hämtat från åtkomsttoken) och loggning. Lämnar följesedeln.</td>
+</tr>
+<tr>
+<td><strong>Infrastruktur</strong></td>
+<td>Federation och token. Aggregering över producenter, baserat på ett index.</td>
+</tr>
+<tr>
+<td><strong>Konsument</strong> (1177)</td>
+<td>Att fråga med rätt token. Att inte visa uppgifter märkta <code>NOPAT</code> för invånaren.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Att ta med sig:</strong> Spärrkontroll, syfte och loggning finns <em>inte</em> i resursen. De görs av den som lämnar ut informationen.</p>
+<hr />
+<h2 id="7-var-beskrivs-vad">7. Var beskrivs vad?<a class="headerlink" href="#7-var-beskrivs-vad" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Jag vill veta …</th>
+<th>Titta i</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hur en fast kontakt ser ut</td>
+<td><a href="https://fhir.inera.se/ig/jol-on-fhir/">JoL-on-FHIR</a></td>
+</tr>
+<tr>
+<td>Hur Patient, Practitioner och Organization ser ut</td>
+<td><a href="https://fhir.inera.se/ig/inera-core/">Inera Core</a></td>
+</tr>
+<tr>
+<td>Hur följesedeln, <code>meta</code> och loggen fungerar</td>
+<td><a href="https://fhir.inera.se/ig/inera-pdl-svod/">Inera PDL och SVOD</a></td>
+</tr>
+<tr>
+<td>Vad 1177 kräver, sökningen och mappningen från <code>GetCareManagers</code></td>
+<td><a href="https://fhir.inera.se/ig/1177-on-fhir/">1177-on-FHIR</a></td>
+</tr>
+<tr>
+<td>Federation, spärrkontroll, API-mönster, SOAP ↔ FHIR</td>
+<td><a href="../cross-cutting/">Tvärgående komponenter</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-checklistor">8. Checklistor<a class="headerlink" href="#8-checklistor" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>Jag är producent och ska ansluta till 1177</summary>
+<ul>
+<li>[ ] Returnera <code>CareTeam</code>-resurser enligt <strong>Fast kontakt</strong> i JoL-on-FHIR.</li>
+<li>[ ] Referera till personal och enheter med Inera Core-profilerna, med HSA-id.</li>
+<li>[ ] Stöd <code>subject:identifier</code>, <code>category</code> och <code>_revinclude=Provenance:target</code> på <code>CareTeam</code>.</li>
+<li>[ ] Returnera en <strong>Provenance</strong> för varje uppgift: custodian = vårdenhet, onBehalfOf = vårdgivare, <code>recorded</code> = dokumentationstidpunkt.</li>
+<li>[ ] Sätt <code>meta.source</code> till ditt <code>Endpoint</code> i tjänstekatalogen.</li>
+<li>[ ] Sätt <code>meta.security</code> = <code>NOPAT</code> på uppgifter som inte får visas för invånaren.</li>
+<li>[ ] Gör spärrkontroll, hämta syftet från åtkomsttoken och logga åtkomsten.</li>
+<li>[ ] Validera dina resurser med HL7 FHIR Validator och IG-paketen.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Jag skriver en ny tjänste-IG</summary>
+<ul>
+<li>[ ] Plocka de kliniska profiler som tjänsten stöder från domän-IG:n. Kopiera dem inte.</li>
+<li>[ ] Referera till Inera Core för patienter, personal och organisationer.</li>
+<li>[ ] Ange vilka delar av Inera PDL och SVOD som tjänsten tillämpar, och hur.</li>
+<li>[ ] Mappa de tjänstekontrakt som tjänsten ersätter.</li>
+<li>[ ] Ange tjänstens val och avvikelser för varje <a href="../cross-cutting/">tvärgående komponent</a> och länka dit.</li>
+<li>[ ] Publicera ett CapabilityStatement.</li>
+</ul>
+</details>
+<hr />
+<h2 id="ordlista">Ordlista<a class="headerlink" href="#ordlista" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Begrepp</th>
+<th>Betydelse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fast kontakt</strong></td>
+<td>En namngiven personal med samordnande roll för en patient</td>
+</tr>
+<tr>
+<td><strong>Följesedel</strong></td>
+<td>Den <code>Provenance</code> som förmedlar ägarskap och dokumentationstidpunkt för en uppgift</td>
+</tr>
+<tr>
+<td><strong>Custodian</strong></td>
+<td>Agenttypen för informationsägaren i <code>Provenance</code></td>
+</tr>
+<tr>
+<td><strong>NOPAT</strong></td>
+<td>Säkerhetsmärkning som betyder "får inte visas för invånaren"</td>
+</tr>
+<tr>
+<td><strong>PDL</strong></td>
+<td>Patientdatalagen</td>
+</tr>
+<tr>
+<td><strong>SVOD</strong></td>
+<td>Sammanhållen vård- och omsorgsdokumentation</td>
+</tr>
+<tr>
+<td><strong>HSA-id</strong></td>
+<td>Identitet för personal och enheter i den nationella katalogen HSA</td>
+</tr>
+<tr>
+<td><strong>RIV-TA</strong></td>
+<td>Ineras SOAP-baserade ramverk för tjänstekontrakt, som FHIR ersätter</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Tillbaka till toppen
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "toc.integrate", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopierat till urklipp", "clipboard.copy": "Kopiera till urklipp", "search.result.more.one": "1 till p\u00e5 denna sida", "search.result.more.other": "# till p\u00e5 denna sida", "search.result.none": "Inga s\u00f6kresultat", "search.result.one": "1 s\u00f6kresultat", "search.result.other": "# s\u00f6kresultat", "search.result.placeholder": "Skriv s\u00f6kord", "search.result.term.missing": "Saknas", "select.version": "V\u00e4lj version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/js/wcag-aria.js"></script>
+      
+    
+  </body>
+</html>
